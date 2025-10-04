@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập Moment Lực - Lớp 8 | Thầy Lâm</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax Configuration -->
+    <script>
+        MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']]
+          },
+          chtml: {
+            fontURL: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2'
+          },
+          options: {
+            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+          }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <style>
+        /* Custom styles to complement Tailwind */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F9FA;
+        }
+        .gradient-bg {
+            background-image: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+        }
+        .nature-bg {
+            background-color: #f0fdf4; /* Very light green */
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+        .tab-btn.active {
+            border-bottom-color: #22c55e; /* green-500 */
+            color: #166534; /* green-800 */
+            font-weight: 600;
+        }
+        .btn-primary {
+            background-image: linear-gradient(to right, #10b981, #22c55e);
+            transition: all 0.3s ease-in-out;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .btn-secondary {
+            background-color: #22c55e;
+            transition: all 0.3s ease-in-out;
+        }
+        .btn-secondary:hover {
+            background-color: #16a34a;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        /* Styles for SVG animations */
+        .seesaw-beam, .balance-beam {
+            transition: transform 0.5s ease-in-out;
+            transform-origin: center;
+        }
+        /* Hide scrollbar for iframe container but allow scrolling */
+        .iframe-container {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .iframe-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, and Opera */
+        }
+    </style>
+</head>
+
+<body class="nature-bg text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+        
+        <!-- Header -->
+        <header class="mb-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-green-800">Bài học về Moment Lực</h1>
+            <p class="text-lg text-yellow-600 mt-2">với Thầy Lâm</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="mb-8 bg-white rounded-lg shadow-md p-2">
+            <nav class="flex flex-wrap justify-center space-x-2 md:space-x-8">
+                <button class="tab-btn py-3 px-4 text-gray-600 active" onclick="openTab(event, 'tab-gioi-thieu')">Giới thiệu</button>
+                <button class="tab-btn py-3 px-4 text-gray-600" onclick="openTab(event, 'tab-chu-de-1')">1. Moment Lực</button>
+                <button class="tab-btn py-3 px-4 text-gray-600" onclick="openTab(event, 'tab-chu-de-2')">2. Điều kiện cân bằng</button>
+                <button class="tab-btn py-3 px-4 text-gray-600" onclick="openTab(event, 'tab-kiem-tra')">Kiểm tra</button>
+            </nav>
+        </div>
+
+        <!-- Tab Content -->
+        <main>
+            <!-- Tab 1: Giới thiệu -->
+            <div id="tab-gioi-thieu" class="tab-content p-6 md:p-8 bg-white rounded-2xl shadow-lg">
+                <h2 class="text-2xl font-bold text-green-700 mb-4">Lời chào từ Thầy Lâm!</h2>
+                <div class="space-y-4 text-lg leading-relaxed text-gray-700">
+                    <p>Các em học sinh thân mến,</p>
+                    <p>Ngày xửa ngày xưa, trong một khu rừng nọ, có một chú Kiến nhỏ muốn mở một cánh cửa gỗ sồi khổng lồ để vào kho báu tri thức. Chú đẩy mãi, đẩy mãi vào gần bản lề mà cánh cửa không hề nhúc nhích. Chú đã rất nản lòng.</p>
+                    <p>Bỗng một bác Cú thông thái bay đến và nói: "Này Kiến bé nhỏ, đừng dùng sức mạnh một cách lãng phí. Hãy thử đẩy ở mép xa nhất của cánh cửa xem." Chú Kiến nghe lời, và thật kỳ diệu, chỉ với một lực đẩy nhẹ, cánh cửa đã từ từ mở ra.</p>
+                    <p>Câu chuyện này cũng giống như bài học của chúng ta hôm nay vậy. Không chỉ độ lớn của lực, mà cả <strong>vị trí đặt lực</strong> cũng quyết định tác dụng làm quay của nó. Đó chính là bí ẩn của "Moment Lực" mà thầy trò ta sẽ cùng nhau khám phá!</p>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="btn-primary text-white font-bold py-3 px-8 rounded-full text-lg" onclick="document.querySelector('.tab-btn:nth-child(2)').click()">
+                        Bắt đầu học
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab 2: Chủ đề con 1 -->
+            <div id="tab-chu-de-1" class="tab-content hidden p-6 md:p-8 bg-white rounded-2xl shadow-lg">
+                <h2 class="text-2xl font-bold text-green-700 mb-4">1. Moment Lực là gì?</h2>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <!-- Knowledge Summary -->
+                    <div class="space-y-4 text-gray-700">
+                        <p>Tác dụng làm quay của lực lên một vật quanh một điểm hoặc một trục được đặc trưng bởi <strong>moment lực</strong>.</p>
+                        <p>Độ lớn của moment lực phụ thuộc vào hai yếu tố: <strong>độ lớn của lực</strong> và <strong>cánh tay đòn</strong>.</p>
+                        <p><strong>Cánh tay đòn (d)</strong> là khoảng cách từ trục quay đến giá của lực (đường thẳng mang vectơ lực).</p>
+                        <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+                            <h3 class="font-semibold text-green-800">Công thức tính Moment Lực:</h3>
+                            <p class="text-xl text-center my-2 font-mono">$M = F \cdot d$</p>
+                            <ul class="list-disc list-inside">
+                                <li>$M$: Moment lực (đơn vị: N.m)</li>
+                                <li>$F$: Lực tác dụng (đơn vị: N)</li>
+                                <li>$d$: Cánh tay đòn (đơn vị: m)</li>
+                            </ul>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-500">
+                            <h3 class="font-semibold text-yellow-800">Ví dụ:</h3>
+                            <p>Để mở một cánh cửa, bạn tác dụng một lực $F = 20N$ vào tay nắm cửa, cách bản lề (trục quay) một khoảng $d = 0.8m$. Moment lực bạn tạo ra là:</p>
+                             <p>$M = 20 \cdot 0.8 = 16 \, \text{N.m}$</p>
+                        </div>
+                    </div>
+
+                    <!-- SVG Simulation -->
+                    <div class="bg-gray-100 p-4 rounded-lg flex flex-col items-center">
+                        <h3 class="font-semibold mb-2">Mô phỏng: Cầu bập bênh</h3>
+                        <svg id="seesaw-svg" viewBox="0 0 400 200" class="w-full">
+                            <!-- Ground -->
+                            <rect x="0" y="180" width="400" height="20" fill="#a3be8c"/>
+                            <!-- Fulcrum -->
+                            <polygon points="190,180 210,180 200,160" fill="#81a1c1"/>
+                            <!-- Beam -->
+                            <g id="seesaw-beam-group" class="seesaw-beam" style="transform-origin: 200px 160px;">
+                                <rect x="50" y="150" width="300" height="10" rx="5" fill="#d08770"/>
+                                <!-- Weight -->
+                                <rect x="80" y="125" width="30" height="25" fill="#bf616a"/>
+                                <text x="95" y="142" font-size="12" fill="white" text-anchor="middle">50N</text>
+                            </g>
+                        </svg>
+                        <div class="mt-4 w-full px-4">
+                            <label for="force-slider" class="block text-center font-medium">Lực đẩy của bạn (N): <span id="force-value" class="font-bold text-green-600">25</span></label>
+                            <input id="force-slider" type="range" min="0" max="100" value="25" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                        </div>
+                         <p class="text-sm mt-2 text-gray-500">Hãy điều chỉnh thanh trượt để cân bằng cầu bập bênh!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Chủ đề con 2 -->
+            <div id="tab-chu-de-2" class="tab-content hidden p-6 md:p-8 bg-white rounded-2xl shadow-lg">
+                <h2 class="text-2xl font-bold text-green-700 mb-4">2. Điều kiện cân bằng của một vật</h2>
+                 <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <!-- Knowledge Summary -->
+                    <div class="space-y-4 text-gray-700">
+                        <p>Một vật rắn có trục quay cố định sẽ ở trạng thái cân bằng khi nó không quay.</p>
+                        <p>Điều này xảy ra khi tổng các moment lực có xu hướng làm vật quay theo chiều kim đồng hồ bằng tổng các moment lực có xu hướng làm vật quay ngược chiều kim đồng hồ.</p>
+                        <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+                            <h3 class="font-semibold text-green-800">Quy tắc Moment:</h3>
+                            <p class="text-xl text-center my-2 font-mono">$M_{\text{cùng chiều}} = M_{\text{ngược chiều}}$</p>
+                            <p>Hay có thể viết dưới dạng tổng quát:</p>
+                            <p class="text-xl text-center my-2 font-mono">$\sum F_1 \cdot d_1 = \sum F_2 \cdot d_2$</p>
+                            <p>(Với $F_1, d_1$ là các lực và cánh tay đòn làm quay cùng chiều; $F_2, d_2$ là các lực và cánh tay đòn làm quay ngược chiều)</p>
+                        </div>
+                         <div class="bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-500">
+                            <h3 class="font-semibold text-yellow-800">Ví dụ:</h3>
+                            <p>Một thanh gỗ đặt trên điểm tựa. Bên trái điểm tựa 2m có treo vật 30N. Để thanh cân bằng, cần treo vật bao nhiêu N ở bên phải điểm tựa 3m?</p>
+                             <p>$M_{\text{trái}} = 30 \cdot 2 = 60 \, \text{N.m}$</p>
+                             <p>Để cân bằng, $M_{\text{phải}} = M_{\text{trái}} = 60 \, \text{N.m}$</p>
+                             <p>$F_{\text{phải}} \cdot 3 = 60 \implies F_{\text{phải}} = 20 \, \text{N}$</p>
+                        </div>
+                    </div>
+                    <!-- SVG Simulation -->
+                    <div class="bg-gray-100 p-4 rounded-lg flex flex-col items-center">
+                        <h3 class="font-semibold mb-2">Mô phỏng: Đòn bẩy cân bằng</h3>
+                        <svg id="balance-svg" viewBox="0 0 400 200" class="w-full">
+                           <!-- Fulcrum -->
+                           <polygon points="190,180 210,180 200,160" fill="#81a1c1"/>
+                           <!-- Beam -->
+                           <g id="balance-beam-group" class="balance-beam" style="transform-origin: 200px 160px;">
+                               <rect x="50" y="150" width="300" height="10" rx="5" fill="#d08770"/>
+                               <!-- Marks on beam -->
+                               <g font-size="10" text-anchor="middle" fill="#5e81ac">
+                                   <text x="80" y="145">3m</text><circle cx="80" cy="155" r="2" fill="#5e81ac"/>
+                                   <text x="140" y="145">1.5m</text><circle cx="140" cy="155" r="2" fill="#5e81ac"/>
+                                   <text x="260" y="145">1.5m</text><circle cx="260" cy="155" r="2" fill="#5e81ac"/>
+                                   <text x="320" y="145">3m</text><circle cx="320" cy="155" r="2" fill="#5e81ac"/>
+                               </g>
+                               <!-- Left Weights -->
+                               <rect x="72.5" y="125" width="15" height="25" rx="3" fill="#bf616a"/>
+                               <text x="80" y="140" font-size="10" fill="white" text-anchor="middle">20N</text>
+                               
+                               <!-- Right Weights -->
+                               <rect id="balance-weight-1" x="252.5" y="125" width="15" height="25" rx="3" fill="#a3be8c"/>
+                               <text id="balance-text-1" x="260" y="140" font-size="10" fill="white" text-anchor="middle">10N</text>
+                           </g>
+                       </svg>
+                       <div class="mt-4 w-full px-4">
+                           <label for="weight-slider" class="block text-center font-medium">Trọng lượng vật bên phải (N): <span id="weight-value" class="font-bold text-green-600">10</span></label>
+                           <input id="weight-slider" type="range" min="0" max="30" value="10" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                           <p class="text-sm mt-2 text-gray-500">Điều chỉnh để tìm ra trọng lượng giúp đòn bẩy cân bằng.</p>
+                       </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Kiểm tra -->
+            <div id="tab-kiem-tra" class="tab-content hidden p-0 md:p-0 bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="iframe-container" style="width: 100%; height: 80vh; overflow: auto;">
+                    <iframe src="https://phy8-20251004.netlify.app/" style="width: 100%; height: 100%; border: none;"></iframe>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // --- Tab Switching Logic ---
+        function openTab(event, tabId) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            // Deactivate all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show the selected tab content
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Activate the clicked tab button
+            event.currentTarget.classList.add('active');
+        }
+
+        // --- SVG Simulation Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simulation 1: Seesaw
+            const forceSlider = document.getElementById('force-slider');
+            const forceValue = document.getElementById('force-value');
+            const seesawBeam = document.getElementById('seesaw-beam-group');
+            
+            if (forceSlider) {
+                const weightMoment = 50 * 120; // 50N at 120px from center
+
+                const updateSeesaw = () => {
+                    const userForce = parseInt(forceSlider.value);
+                    forceValue.textContent = userForce;
+
+                    // Assuming user pushes at 300px from left edge, so 100px from center
+                    const userMoment = userForce * 100; 
+                    const netMoment = weightMoment - userMoment;
+                    
+                    // The angle is proportional to the net moment. Capped for visual appeal.
+                    let angle = netMoment * 0.005;
+                    angle = Math.max(-30, Math.min(30, angle)); // Cap angle between -30 and 30 degrees
+
+                    seesawBeam.style.transform = `rotate(${angle}deg)`;
+                };
+
+                forceSlider.addEventListener('input', updateSeesaw);
+                updateSeesaw(); // Initial calculation
+            }
+
+            // Simulation 2: Balance Beam
+            const weightSlider = document.getElementById('weight-slider');
+            const weightValue = document.getElementById('weight-value');
+            const balanceBeam = document.getElementById('balance-beam-group');
+            const balanceWeight = document.getElementById('balance-weight-1');
+            const balanceText = document.getElementById('balance-text-1');
+
+            if (weightSlider) {
+                // Left side: 20N at 120px distance (3m mark)
+                const leftMoment = 20 * 120;
+
+                const updateBalance = () => {
+                    const rightWeight = parseInt(weightSlider.value);
+                    weightValue.textContent = rightWeight;
+                    balanceText.textContent = rightWeight + 'N';
+
+                    // Right side: Weight at 60px distance (1.5m mark)
+                    const rightMoment = rightWeight * 60;
+                    
+                    const netMoment = leftMoment - rightMoment;
+                    let angle = netMoment * 0.01;
+                    angle = Math.max(-25, Math.min(25, angle));
+
+                    balanceBeam.style.transform = `rotate(${angle}deg)`;
+                    
+                    // Visual feedback for balance
+                    if (Math.abs(angle) < 1) { // Close to balanced
+                         balanceWeight.setAttribute('fill', '#4caf50'); // Green
+                    } else {
+                         balanceWeight.setAttribute('fill', '#a3be8c'); // Original color
+                    }
+                };
+
+                weightSlider.addEventListener('input', updateBalance);
+                updateBalance(); // Initial calculation
+            }
+        });
+
+    </script>
+</body>
+</html>
